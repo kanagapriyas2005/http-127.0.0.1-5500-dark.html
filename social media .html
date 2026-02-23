@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Object & Array Methods (User Input)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        pre {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        .result {
+            background-color: #e8f4f8;
+            padding: 10px;
+            border-left: 4px solid #3498db;
+            margin: 10px 0;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Object & Array Methods (User Input)</h1>
+    
+    <!-- Student Object -->
+    <div class="container">
+        <h2>Part (i): Student Object with Average Grade</h2>
+        <input type="text" id="studentName" placeholder="Enter student name">
+        <input type="number" id="studentAge" placeholder="Enter student age">
+        <input type="text" id="studentGrades" placeholder="Enter grades (comma separated)">
+        <button onclick="showStudentInfo()">Show Student Info</button>
+        <div id="studentResult" class="result"></div>
+    </div>
+    
+    <!-- Array Methods -->
+    <div class="container">
+        <h2>Part (ii): Array Methods Examples</h2>
+        
+        <!-- Map -->
+        <h3>.map() - Double all numbers</h3>
+        <input type="text" id="mapNumbers" placeholder="Enter numbers (comma separated)">
+        <button onclick="showMapExample()">Show .map() Example</button>
+        <div id="mapResult" class="result"></div>
+        
+        <!-- Filter -->
+        <h3>.filter() - Find even numbers</h3>
+        <input type="text" id="filterNumbers" placeholder="Enter numbers (comma separated)">
+        <button onclick="showFilterExample()">Show .filter() Example</button>
+        <div id="filterResult" class="result"></div>
+        
+        <!-- Reduce -->
+        <h3>.reduce() - Sum all values</h3>
+        <input type="text" id="reduceNumbers" placeholder="Enter numbers (comma separated)">
+        <button onclick="showReduceExample()">Show .reduce() Example</button>
+        <div id="reduceResult" class="result"></div>
+    </div>
+
+    <script>
+        // Student Info
+        function showStudentInfo() {
+            const name = document.getElementById('studentName').value;
+            const age = document.getElementById('studentAge').value;
+            const grades = document.getElementById('studentGrades').value
+                .split(',')
+                .map(g => parseFloat(g.trim()));
+
+            const student = {
+                name,
+                age: parseInt(age),
+                grades,
+                getAverage: function() {
+                    const sum = this.grades.reduce((total, grade) => total + grade, 0);
+                    return sum / this.grades.length;
+                }
+            };
+
+            document.getElementById('studentResult').innerHTML = `
+                <p><strong>Name:</strong> ${student.name}</p>
+                <p><strong>Age:</strong> ${student.age}</p>
+                <p><strong>Grades:</strong> ${student.grades.join(', ')}</p>
+                <p><strong>Average Grade:</strong> ${student.getAverage().toFixed(2)}</p>
+            `;
+        }
+
+        // Map Example
+        function showMapExample() {
+            const numbers = document.getElementById('mapNumbers').value
+                .split(',')
+                .map(num => parseFloat(num.trim()));
+
+            const doubled = numbers.map(num => num * 2);
+            document.getElementById('mapResult').innerHTML = `
+                <p><strong>Original array:</strong> [${numbers.join(', ')}]</p>
+                <p><strong>After .map(num => num * 2):</strong> [${doubled.join(', ')}]</p>
+            `;
+        }
+
+        // Filter Example
+        function showFilterExample() {
+            const numbers = document.getElementById('filterNumbers').value
+                .split(',')
+                .map(num => parseFloat(num.trim()));
+
+            const evens = numbers.filter(num => num % 2 === 0);
+            document.getElementById('filterResult').innerHTML = `
+                <p><strong>Original array:</strong> [${numbers.join(', ')}]</p>
+                <p><strong>After .filter(num => num % 2 === 0):</strong> [${evens.join(', ')}]</p>
+            `;
+        }
+
+        // Reduce Example
+        function showReduceExample() {
+            const numbers = document.getElementById('reduceNumbers').value
+                .split(',')
+                .map(num => parseFloat(num.trim()));
+
+            const sum = numbers.reduce((total, num) => total + num, 0);
+            document.getElementById('reduceResult').innerHTML = `
+                <p><strong>Original array:</strong> [${numbers.join(', ')}]</p>
+                <p><strong>After .reduce((total, num) => total + num, 0):</strong> ${sum}</p>
+            `;
+        }
+    </script>
+</body>
+</html>

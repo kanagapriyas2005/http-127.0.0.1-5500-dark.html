@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Auto Meme Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Auto Meme Generator</h1>
+    <p class="sub">Type a prompt → get an image → generate a meme instantly</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <div class="control-row">
+        <label for="prompt">Image Prompt (e.g. "cat in sunglasses")</label>
+        <input id="prompt" type="text" placeholder="Enter a prompt and press Generate" />
+        <div class="buttons">
+          <button id="generateBtn">Generate Image</button>
+          <button id="autoCaptionBtn">Auto Caption</button>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <label for="upload">Or Upload Image</label>
+        <input id="upload" type="file" accept="image/*" />
+      </div>
+
+      <div class="control-row">
+        <label for="topText">Top Text</label>
+        <input id="topText" type="text" placeholder="Top caption" />
+      </div>
+
+      <div class="control-row">
+        <label for="bottomText">Bottom Text</label>
+        <input id="bottomText" type="text" placeholder="Bottom caption" />
+      </div>
+
+      <div class="control-row mini">
+        <label for="fontSize">Font Size</label>
+        <input id="fontSize" type="range" min="24" max="120" value="48" />
+        <span id="fontSizeVal">48</span>
+        <label for="textAlign">Align</label>
+        <select id="textAlign">
+          <option value="center" selected>Center</option>
+          <option value="left">Left</option>
+          <option value="right">Right</option>
+        </select>
+      </div>
+
+      <div class="control-row">
+        <button id="renderBtn" class="primary">Render Meme</button>
+        <button id="downloadBtn">Download PNG</button>
+        <button id="shareBtn">Share</button>
+      </div>
+
+      <p class="hint">Tip: If the generated image looks different each time, press Generate again for another random matching image.</p>
+    </section>
+
+    <section class="preview">
+      <div class="canvas-wrap">
+        <canvas id="memeCanvas" width="900" height="600"></canvas>
+      </div>
+      <div class="suggestions">
+        <h3>Auto caption suggestions</h3>
+        <ul id="captionSuggestions"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Made with ❤️ — Priya's Meme Studio</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
